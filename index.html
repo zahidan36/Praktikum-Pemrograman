@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Antrean Pasien UGD</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <div class="left-sector">
+            <div class="header-section">
+                <h1>SISTEM ANTREAN UGD</h1>
+                <p>Manajemen Prioritas Pasien Berbasis Linked List & Sorting</p>
+            </div>
+            
+            <form id="formPasien">
+                <div class="form-group">
+                    <label for="nama">Nama Pasien</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama pasien" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="usia">Usia Pasien (Tahun)</label>
+                    <input type="number" id="usia" placeholder="Contoh: 25" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgensi">Tingkat Urgensi Medis</label>
+                    <select id="urgensi" required>
+                        <option value="" disabled selected>-- Pilih Tingkat Urgensi --</option>
+                        <option value="1">1 - Gawat Darurat (Merah)</option>
+                        <option value="2">2 - Darurat Ringan (Kuning)</option>
+                        <option value="3">3 - Biasa (Hijau)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-submit">Tambah ke Antrean (Insert Tail)</button>
+            </form>
+
+            <div class="action-buttons">
+                <button id="btnUrutkan" class="btn-action btn-sort">Urutkan Berdasarkan Urgensi (Kuota 3:1)</button>
+                <button id="btnPanggil" class="btn-action btn-call">Panggil Antrean Berikutnya (Delete Head)</button>
+                <button id="btnExcel" class="btn-action btn-excel">📥 Unduh Riwayat Pasien (Excel)</button>
+            </div>
+        </div>
+
+        <div class="right-sector">
+            <h2> MONITOR VISUALISASI LINKED LIST</h2>
+            <div id="containerAntrean" class="queue-monitor">
+                <p class="empty-text">Belum ada pasien di dalam antrean.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
